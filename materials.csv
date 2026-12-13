@@ -1,0 +1,21 @@
+matnr,description,materialType,baseUom
+MAT00001,Stainless steel bar 12mm,ROH,KG
+MAT00002,Brass fitting 1/2in,ROH,EA
+MAT00003,Nylon cable tie 200mm,HALB,EA
+MAT00004,Pressure gauge 0-10 bar,FERT,EA
+MAT00005,Ball valve DN25,FERT,EA
+MAT00006,Gasket ring 50mm,HALB,EA
+MAT00007,Motor driver board,HALB,EA
+MAT00008,Aluminium extrusion 40x40,ROH,M
+MAT00009,Rubber hose 8mm,ROH,M
+MAT00010,Gear reducer 10:1,FERT,EA
+MAT00011,Ethernet module,HALB,EA
+MAT00012,Cooling fan 80mm,HALB,EA
+MAT00013,Cutting oil 20L,HIBE,L
+MAT00014,Shipping pallet,VERP,EA
+MAT00015,Foam insert,VERP,EA
+MAT00016,Pneumatic cylinder 32mm,FERT,EA
+MAT00017,Steel rivet 4mm,HALB,EA
+MAT00018,Copper pipe 15mm,ROH,M
+MAT00019,Plastic housing ABS,ROH,KG
+MAT00020,Carbon filter cartridge,HALB,EA
