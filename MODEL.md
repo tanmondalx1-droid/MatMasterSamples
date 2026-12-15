@@ -38,5 +38,14 @@
 - `(InfoRecord)-[:VALID_AT]->(Plant)`, created only where a plant is set.
 - `FOR` is not reused, because it already means PurchaseOrderItem to Material.
 
+### What is Rule-B?
+- No agreement means no SUPPLIES link.
+- Two agreements (P01 and P02) mean one SUPPLIES link.
+ - Deleting one agreement leaves P02, so Rule B keeps the link.
+ - Rule B deletes the derived links, then recreates each pair that still has at least one agreement/Purchase Info Record.
+
+### Rebuid
+- "Rebuild" means wipe and reload from the CSVs. A plain reload with MERGE never removes an InfoRecord that was dropped from the source. So the deleted record in your example only disappears from the graph if you wipe the graph first.
+
 ### Resume point
 Step 3a.
