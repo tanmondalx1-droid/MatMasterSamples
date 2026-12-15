@@ -22,7 +22,7 @@
 **Decision 2: SUPPLIES as a derived shortcut (final)**
 - SUPPLIES is kept alongside InfoRecord during Step 3, then becomes derived.
 - Meaning: one SUPPLIES link per supplier-material pair that has at least one InfoRecord.
-- # Rebuild rule (Rule B): delete all derived SUPPLIES links, then recreate them from InfoRecord.
+- Rebuild rule (Rule B): delete all derived SUPPLIES links, then recreate them from InfoRecord.
 - Rejected: deleting links per removed record (Rule A), because a pair with another remaining agreement would lose its link.
 
 **Decision 3: plant rule for plant questions (final)**
