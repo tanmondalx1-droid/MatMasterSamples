@@ -1,25 +1,42 @@
-## The date (15 December 2026).
-The new node: PurchasingGroup, keyed on code, with the uniqueness constraint purchasing_group_key.
-The new relationship: (PurchaseOrder)-[:BELONGS_TO]->(PurchasingGroup).
-A note that purchasingGroup is still stored as a string on PurchaseOrder, so the data is held in two places.
-A note that the counts doubled when the undirected pattern ()-[r]-() was used, and that all future counts use the directed pattern ()-[r]->().
-The validation results: 3 groups, 40 BELONGS_TO, no rows from either validation query, and matching baseline counts.
+## Step 3: InfoRecord (in progress, paused 15 December 2026)
 
-## Step 3: InfoRecord discovery (15 December 2026)
-Check 1, info record key: 35 total, 35 distinct, 35 non-null. Pass.
-Check 2, plant coverage: 35 with plant, 0 without. Pass.
-Check 3, plant referential integrity: no failing rows. Control: 35 links matched a Plant node. Pass.
+### Status
+- Discovery checks 1 to 3 passed (see below).
+- Step 3a (InfoRecord constraint): not yet run.
+- Step 3b (InfoRecord nodes and links): not yet run.
+- Database is unchanged since Step 2.
 
-## Decision 1 (decided): InfoRecord key is the infoRecord number alone.
-Reason: one supplier-material pair can have several info records,
-for example one per purchasing organisation. Keying on supplier plus
-material would forbid this.
-Open: add purchasingOrg as an InfoRecord property, once data exists.
-Sample data has one record per pair, so the multiple-record case is untested.
+### Discovery results
+- Check 1, info record key: 35 total, 35 distinct, 35 non-null. Pass.
+- Check 2, plant coverage: 35 with plant, 0 without. Pass.
+- Check 3, plant referential integrity: no failing rows. Control: 35 links matched a Plant node. Pass.
+  - The first version used `r.werks`, which is not a property on SUPPLIES. It tested nothing and is superseded.
 
-## Decision 2 (decided for transition): keep SUPPLIES during Step 3.
-Reason: allows parity checks and rollback.
-Open: choose the long-term option (remove, derived shortcut, or keep both).
-Removal, if chosen, requires: all queries moved to InfoRecord, parity checks pass,
-loader updated to match.
+### Decisions
 
+**Decision 1: InfoRecord key (final)**
+- Key is `infoRecord` alone.
+- Reason: one supplier-material pair can have several agreements, one per purchasing organisation.
+- Sample data has one record per pair, so the multi-record case is untested.
+
+**Decision 2: SUPPLIES as a derived shortcut (final)**
+- SUPPLIES is kept alongside InfoRecord during Step 3, then becomes derived.
+- Meaning: one SUPPLIES link per supplier-material pair that has at least one InfoRecord.
+- # Rebuild rule (Rule B): delete all derived SUPPLIES links, then recreate them from InfoRecord.
+- Rejected: deleting links per removed record (Rule A), because a pair with another remaining agreement would lose its link.
+
+**Decision 3: plant rule for plant questions (final)**
+- Inclusive: a plant question returns agreements linked to that plant, plus agreements with no plant.
+
+**Decision 4: purchasingOrg (final)**
+- `purchasingOrg` is a property on InfoRecord, not part of the key.
+- The sample data doesn't include it yet. Add it to the CSV before testing the multi-record case.
+
+### Relationships
+- `(Supplier)-[:HAS_INFO_RECORD]->(InfoRecord)`
+- `(InfoRecord)-[:FOR_MATERIAL]->(Material)`
+- `(InfoRecord)-[:VALID_AT]->(Plant)`, created only where a plant is set.
+- `FOR` is not reused, because it already means PurchaseOrderItem to Material.
+
+### Resume point
+Decision 2 rebuild rule, then Step 3a.
