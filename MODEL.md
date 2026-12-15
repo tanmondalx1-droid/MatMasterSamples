@@ -39,4 +39,4 @@
 - `FOR` is not reused, because it already means PurchaseOrderItem to Material.
 
 ### Resume point
-Decision 2 rebuild rule, then Step 3a.
+Step 3a.
